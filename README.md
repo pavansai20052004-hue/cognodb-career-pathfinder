@@ -6,7 +6,7 @@
 
 **Pathfinder** is a graph-powered career explorer. A visitor chooses the skills they already have and a role they want, then gets a practical learning roadmap connecting missing skills to courses and portfolio projects. The interactive explorer exposes the underlying role → skill ← course/project network.
 
-> **Live demo:** The deployment URL is added after the CognoDB and hosting resources are provisioned.
+> **Live demo:** [https://pathfinder-career-graph.onrender.com](https://pathfinder-career-graph.onrender.com)
 
 ## Product walkthrough
 
