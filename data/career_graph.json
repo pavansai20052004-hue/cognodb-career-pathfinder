@@ -1,0 +1,104 @@
+{
+  "skills": [
+    {"slug": "python", "name": "Python", "category": "Language"},
+    {"slug": "javascript", "name": "JavaScript", "category": "Language"},
+    {"slug": "typescript", "name": "TypeScript", "category": "Language"},
+    {"slug": "sql", "name": "SQL", "category": "Data"},
+    {"slug": "cypher", "name": "Cypher", "category": "Data"},
+    {"slug": "graph-modeling", "name": "Graph Modeling", "category": "Data"},
+    {"slug": "react", "name": "React", "category": "Frontend"},
+    {"slug": "fastapi", "name": "FastAPI", "category": "Backend"},
+    {"slug": "nodejs", "name": "Node.js", "category": "Backend"},
+    {"slug": "rest-apis", "name": "REST APIs", "category": "Backend"},
+    {"slug": "docker", "name": "Docker", "category": "Platform"},
+    {"slug": "cloud", "name": "Cloud Deployment", "category": "Platform"},
+    {"slug": "testing", "name": "Automated Testing", "category": "Engineering"},
+    {"slug": "system-design", "name": "System Design", "category": "Engineering"},
+    {"slug": "data-viz", "name": "Data Visualization", "category": "Frontend"},
+    {"slug": "ml", "name": "Machine Learning", "category": "AI"},
+    {"slug": "embeddings", "name": "Vector Embeddings", "category": "AI"},
+    {"slug": "llm", "name": "LLM Integration", "category": "AI"}
+  ],
+  "roles": [
+    {
+      "slug": "graph-app-engineer", "name": "Graph Application Engineer",
+      "summary": "Build relationship-first products with graph models, Cypher and production APIs.",
+      "demand": 94, "salary": "$110k–$165k", "adjacent_to": ["backend-engineer", "ai-engineer"],
+      "requires": [
+        {"skill": "python", "level": 3}, {"skill": "cypher", "level": 3},
+        {"skill": "graph-modeling", "level": 3}, {"skill": "fastapi", "level": 2},
+        {"skill": "rest-apis", "level": 2}, {"skill": "testing", "level": 2},
+        {"skill": "cloud", "level": 2}
+      ]
+    },
+    {
+      "slug": "full-stack-engineer", "name": "Full-Stack Engineer",
+      "summary": "Ship complete web experiences from a thoughtful interface to reliable services.",
+      "demand": 91, "salary": "$100k–$155k", "adjacent_to": ["backend-engineer", "data-product-engineer"],
+      "requires": [
+        {"skill": "javascript", "level": 3}, {"skill": "typescript", "level": 2},
+        {"skill": "react", "level": 3}, {"skill": "rest-apis", "level": 3},
+        {"skill": "sql", "level": 2}, {"skill": "testing", "level": 2},
+        {"skill": "cloud", "level": 2}
+      ]
+    },
+    {
+      "slug": "backend-engineer", "name": "Backend Engineer",
+      "summary": "Design dependable APIs, data access layers and scalable service boundaries.",
+      "demand": 89, "salary": "$105k–$160k", "adjacent_to": ["graph-app-engineer", "platform-engineer"],
+      "requires": [
+        {"skill": "python", "level": 3}, {"skill": "fastapi", "level": 3},
+        {"skill": "rest-apis", "level": 3}, {"skill": "sql", "level": 2},
+        {"skill": "testing", "level": 3}, {"skill": "docker", "level": 2},
+        {"skill": "system-design", "level": 2}
+      ]
+    },
+    {
+      "slug": "ai-engineer", "name": "AI Engineer",
+      "summary": "Turn modern AI models into grounded, observable and useful product features.",
+      "demand": 98, "salary": "$125k–$190k", "adjacent_to": ["graph-app-engineer", "data-product-engineer"],
+      "requires": [
+        {"skill": "python", "level": 3}, {"skill": "ml", "level": 2},
+        {"skill": "embeddings", "level": 3}, {"skill": "llm", "level": 3},
+        {"skill": "rest-apis", "level": 2}, {"skill": "testing", "level": 2},
+        {"skill": "cloud", "level": 2}
+      ]
+    },
+    {
+      "slug": "data-product-engineer", "name": "Data Product Engineer",
+      "summary": "Transform complex datasets into clear, interactive products people can act on.",
+      "demand": 86, "salary": "$105k–$158k", "adjacent_to": ["full-stack-engineer", "ai-engineer"],
+      "requires": [
+        {"skill": "python", "level": 2}, {"skill": "sql", "level": 3},
+        {"skill": "react", "level": 2}, {"skill": "data-viz", "level": 3},
+        {"skill": "rest-apis", "level": 2}, {"skill": "testing", "level": 2}
+      ]
+    },
+    {
+      "slug": "platform-engineer", "name": "Platform Engineer",
+      "summary": "Create the paved roads that let application teams ship safely and repeatedly.",
+      "demand": 84, "salary": "$115k–$170k", "adjacent_to": ["backend-engineer"],
+      "requires": [
+        {"skill": "python", "level": 2}, {"skill": "docker", "level": 3},
+        {"skill": "cloud", "level": 3}, {"skill": "testing", "level": 2},
+        {"skill": "system-design", "level": 3}
+      ]
+    }
+  ],
+  "courses": [
+    {"slug": "python-api-craft", "name": "Python API Craft", "provider": "Open Academy", "duration": "6 weeks", "rating": 4.8, "teaches": ["python", "fastapi", "rest-apis", "testing"]},
+    {"slug": "graphs-in-practice", "name": "Graphs in Practice", "provider": "Graph Guild", "duration": "4 weeks", "rating": 4.9, "teaches": ["cypher", "graph-modeling"]},
+    {"slug": "modern-react-systems", "name": "Modern React Systems", "provider": "Frontend Lab", "duration": "5 weeks", "rating": 4.7, "teaches": ["javascript", "typescript", "react", "data-viz"]},
+    {"slug": "production-cloud", "name": "Production Cloud Foundations", "provider": "Ship School", "duration": "3 weeks", "rating": 4.6, "teaches": ["docker", "cloud", "system-design"]},
+    {"slug": "practical-ai-products", "name": "Practical AI Products", "provider": "Model Works", "duration": "7 weeks", "rating": 4.8, "teaches": ["ml", "embeddings", "llm", "python"]},
+    {"slug": "data-products", "name": "Data Products That Explain", "provider": "Signal Studio", "duration": "4 weeks", "rating": 4.7, "teaches": ["sql", "data-viz", "react"]}
+  ],
+  "projects": [
+    {"slug": "skill-graph", "name": "Build a Skill Knowledge Graph", "difficulty": "Intermediate", "builds": ["cypher", "graph-modeling", "python"]},
+    {"slug": "api-observatory", "name": "Ship an Observable API", "difficulty": "Intermediate", "builds": ["fastapi", "rest-apis", "testing", "docker"]},
+    {"slug": "insight-dashboard", "name": "Create an Insight Dashboard", "difficulty": "Intermediate", "builds": ["react", "typescript", "data-viz", "sql"]},
+    {"slug": "rag-copilot", "name": "Grounded Research Copilot", "difficulty": "Advanced", "builds": ["llm", "embeddings", "python", "cloud"]},
+    {"slug": "deploy-platform", "name": "One-Click App Platform", "difficulty": "Advanced", "builds": ["docker", "cloud", "system-design"]}
+  ]
+}
+

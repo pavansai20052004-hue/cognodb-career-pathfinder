@@ -195,4 +195,3 @@ docs/              Architecture, screenshots and walkthrough video
 
 Built by **Pavan Sai** for Wexa AI’s CognoDB Assignment 2.
 
-

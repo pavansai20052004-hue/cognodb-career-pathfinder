@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: pathfinder-career-graph
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: COGNODB_URI
+        sync: false
+      - key: COGNODB_USERNAME
+        value: cognodb
+      - key: COGNODB_PASSWORD
+        sync: false
+      - key: COGNODB_DATABASE
+        value: neo4j
+      - key: ALLOW_DEMO_FALLBACK
+        value: "true"
+

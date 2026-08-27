@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore career paths through a relationship-first knowledge graph.">
+  <title>Pathfinder — Career graph explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Pathfinder home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>PATHFINDER</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#roles">Explore roles</a>
+      <a href="#planner">Build a path</a>
+      <a href="#graph">Graph view</a>
+    </nav>
+    <div class="status-pill" id="db-status" role="status">
+      <span class="status-dot"></span><span>Connecting</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>CAREER INTELLIGENCE</span><span>POWERED BY COGNODB</span></div>
+        <h1>Find the next skill.<br><em>See the whole path.</em></h1>
+        <p class="hero-lede">Careers aren’t ladders. They’re networks. Pathfinder connects the skills you have to the roles, courses and projects that move you forward.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#planner">Map my path <span>↗</span></a>
+          <a class="button button-ghost" href="#graph">Explore the graph</a>
+        </div>
+        <div class="proof-row" aria-label="Graph summary">
+          <div><strong id="metric-nodes">—</strong><span>connected nodes</span></div>
+          <div><strong id="metric-edges">—</strong><span>relationships</span></div>
+          <div><strong id="metric-roles">—</strong><span>career tracks</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Animated career graph illustration">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-node node-main"><span>YOU</span><small>3 skills</small></div>
+        <div class="hero-node node-a"><span>PYTHON</span></div>
+        <div class="hero-node node-b"><span>GRAPH</span></div>
+        <div class="hero-node node-c"><span>API</span></div>
+        <div class="hero-node node-target"><small>NEXT</small><span>GRAPH<br>ENGINEER</span></div>
+        <svg viewBox="0 0 600 560" aria-hidden="true">
+          <path d="M178 255 C230 180 300 178 346 126"/><path d="M180 275 C265 270 332 278 410 282"/>
+          <path d="M166 296 C227 365 294 395 372 426"/><path d="M379 144 C440 172 478 215 482 265"/>
+          <path d="M405 411 C458 378 480 336 480 300"/>
+        </svg>
+        <div class="signal-card"><span class="signal-icon">↗</span><div><strong>74% match</strong><small>2 skill hops away</small></div></div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Available graph data">
+      <div class="ticker-track">
+        <span>SKILLS</span><i>◆</i><span>ROLES</span><i>◆</i><span>COURSES</span><i>◆</i><span>PROJECTS</span><i>◆</i>
+        <span>MULTI-HOP PATHS</span><i>◆</i><span>SKILLS</span><i>◆</i><span>ROLES</span><i>◆</i><span>COURSES</span>
+      </div>
+    </section>
+
+    <section class="section shell" id="roles">
+      <div class="section-heading">
+        <div><span class="kicker">01 / OPPORTUNITY MAP</span><h2>Roles in your orbit</h2></div>
+        <p>Explore what each role demands and the connected learning resources that close the gap.</p>
+      </div>
+      <div id="roles-state" class="state-card"><span class="loader"></span><p>Reading the career graph…</p></div>
+      <div id="role-grid" class="role-grid" hidden></div>
+    </section>
+
+    <section class="planner-section" id="planner">
+      <div class="shell planner-grid">
+        <div class="planner-intro">
+          <span class="kicker light">02 / PERSONAL PATH</span>
+          <h2>Turn what you know<br>into where you’re going.</h2>
+          <p>Select your current skills and target role. The graph finds missing capabilities, then traces each gap to a course and a proof-of-work project.</p>
+          <div class="query-note"><span>2+ HOPS</span><code>(You)-[:HAS_SKILL]→(Skill)←[:REQUIRES]-(Role)</code></div>
+        </div>
+        <div class="planner-card">
+          <form id="path-form">
+            <label for="target-role">I want to become</label>
+            <select id="target-role" name="target-role" required><option value="">Loading roles…</option></select>
+            <fieldset>
+              <legend>Skills I already have</legend>
+              <div id="skill-chips" class="skill-chips"></div>
+            </fieldset>
+            <button class="button button-accent" type="submit">Generate my roadmap <span>→</span></button>
+          </form>
+          <div id="path-loading" class="path-state" hidden><span class="loader dark"></span><p>Traversing the graph…</p></div>
+          <div id="path-empty" class="path-state muted"><div class="compass">✦</div><p>Your personalized roadmap will appear here.</p></div>
+          <div id="path-result" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell graph-section" id="graph">
+      <div class="section-heading">
+        <div><span class="kicker">03 / RELATIONSHIP EXPLORER</span><h2>Follow the connections</h2></div>
+        <div class="graph-controls"><label for="graph-role">Focus</label><select id="graph-role"></select></div>
+      </div>
+      <div class="graph-frame">
+        <div class="legend"><span class="role-key">Role</span><span class="skill-key">Skill</span><span class="course-key">Course</span><span class="project-key">Project</span></div>
+        <div id="graph-canvas" role="img" aria-label="Interactive career knowledge graph"></div>
+        <div id="graph-loading" class="graph-loading"><span class="loader"></span><p>Resolving relationships…</p></div>
+        <div class="graph-help">Drag nodes to explore · Scroll to zoom</div>
+      </div>
+    </section>
+
+    <section class="why shell">
+      <span class="kicker">WHY A GRAPH DATABASE?</span>
+      <div class="why-grid">
+        <h2>The answer lives<br>between the rows.</h2>
+        <div>
+          <p>Career planning is a relationship problem: one skill unlocks many roles, one course teaches several skills, and an adjacent role can become the bridge to a distant goal.</p>
+          <p>A relational implementation needs repeated joins and brittle recursive logic. CognoDB expresses the same question as a path, letting the product discover multi-hop opportunities naturally as the network grows.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner"><div><strong>PATHFINDER</strong><span>Career intelligence through connections.</span></div><span>Built with FastAPI · Neo4j Driver · CognoDB</span></div>
+  </footer>
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
+
